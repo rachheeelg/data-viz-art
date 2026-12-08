@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Disparity between the art and the artist.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Soft colour glow fixed to the bottom of the screen -->
+  <div class="bg-glow" aria-hidden="true">
+    <span class="blob blob--pink"></span>
+    <span class="blob blob--green"></span>
+    <span class="blob blob--peach"></span>
+    <span class="blob blob--coral"></span>
+    <span class="blob blob--blue"></span>
+  </div>
+
+  <!-- Title: starts centred, slides up to the top once you scroll -->
+  <h1 class="site-title">The Disparity between the art and the artist.</h1>
+
+  <main>
+    <!-- 1. Hero: empty screen so the title sits alone in the middle -->
+    <section class="step step--hero" aria-hidden="true"></section>
+
+    <!-- 2. Intro -->
+    <section class="step step--intro">
+      <div class="intro-copy reveal">
+        <p>In this scrollytelling format article, we explore the wage
+          discrepancies between artwork in the past sold.</p>
+        <p>The data that is featured in this article is found within
+          UBS (The Art Basel), and Wage Data.</p>
+      </div>
+    </section>
+
+    <!-- 3. Stacked bar chart: text flush left, chart on the right -->
+    <section class="step step--bars" data-step="bars">
+      <div class="bars-copy reveal">
+        <p>WAGE is a non-profit art organization that tracks whether art
+          institutions pay artists at least a fair minimum amount. Out of all
+          the payment records that were collected by hand, there was a total
+          of 6,398 traceable records.</p>
+        <p>In this table, this chart explores how many artists were paid fairly.</p>
+      </div>
+
+      <figure class="bars-figure reveal">
+        <ul class="legend">
+          <li><span class="swatch swatch--exceeded"></span>Exceeded</li>
+          <li><span class="swatch swatch--met"></span>Met only</li>
+          <li><span class="swatch swatch--notmet"></span>Did not meet</li>
+        </ul>
+        <div id="bar-chart"></div>
+      </figure>
+    </section>
+
+    <!-- 4. Summary circles that fade up from the bottom -->
+    <section class="step step--summary" data-step="circles">
+      <p class="summary-copy reveal">In short… 6,398 entries, 15% of payments did
+        not meet the minimum, but 69% exceeded it.</p>
+      <div id="circles"></div>
+    </section>
+
+    <!-- 5. Who are the buyers? This section stays pinned while you scroll
+            through its stages (see STAGES in script.js):
+            0) question centred
+            1) generation chart          — question at the bottom
+            2) gender bar                — question at the bottom
+            3) wealth chart              — "What is their wealth profile?"
+            4) inheritance statement     — centred
+            5) spending comparison       — average vs Gen Z at the bottom -->
+    <section class="step step--pinned step--buyers" id="buyers">
+      <div class="buyers-sticky">
+        <div class="buyers-chart" id="gen-chart" aria-label="Collectors by generation: Millennials 44%, Gen X 25%, Boomers 22%, Gen Z 9%"></div>
+        <div class="buyers-chart" id="gender-chart" aria-label="Collectors by gender: Men 59%, Women 41%"></div>
+        <div class="buyers-chart" id="wealth-chart" aria-label="Primary source of wealth: Work or business 41%, Financial investments 32%, Inheritance 12%, Marriage 3%"></div>
+        <div class="buyers-chart" id="spend-chart" aria-label="Average fine art spending in 2025: all collectors $124,265, Gen Z $347,460"></div>
+
+        <p class="statement" id="st-buyers">But who are the buyers? Who are collecting the art pieces?</p>
+        <p class="statement" id="st-wealth">What is their wealth profile?</p>
+        <p class="statement statement--wide" id="st-inherit">Inheritance of artworks is so much more common with 72% of collectors inheriting artworks rather than buying them.</p>
+        <p class="statement statement--wide" id="st-spend">The average spent on fine art in 2025 was $124,265 while Gen Z averaged $347,460.</p>
+      </div>
+    </section>
+
+    <!-- 6. Artworks: pinned, each work shows large, then shrinks with its caption.
+            Image files go in assets/ — rename the src paths to match yours. -->
+    <section class="step step--pinned step--artworks" id="artworks">
+      <div class="pinned-inner">
+        <p class="statement statement--para" id="st-intro">But how much do these artists actually make? It’s not an unheard instance that people within the fine art world do not make enough. We look into some of the most prominent pieces within Art History to gain a deeper understanding behind how the art market actually work.</p>
+
+        <figure class="artwork" id="art-thaw">
+          <img src="assets/thaw.jpg" alt="Thaw by Robert Rauschenberg, 1958">
+          <figcaption>
+            <p>Thaw - Robert Rauschenberg<br>(Artist sold it for $900, but resold for $85,000.)</p>
+            <p>Rauschenberg famously shoved Scull and shouted something along the lines of: “I’ve been working my ass off just for you to make that profit!”</p>
+          </figcaption>
+        </figure>
+
+        <figure class="artwork" id="art-map">
+          <img src="assets/double-white-map.jpg" alt="Double White Map by Jasper Johns, 1965">
+          <figcaption>
+            <p>Double White Map - Jasper Johns<br>(Artist sold it for $10,000 but resold for $240,000)</p>
+          </figcaption>
+        </figure>
+
+        <figure class="artwork" id="art-flowers">
+          <img src="assets/flowers.jpg" alt="Flowers by Andy Warhol, 1964">
+          <figcaption>
+            <p>Flowers - Andy Warhol<br>(Artist sold it for $3,500 but resold for $135,000)</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. Long-form text — scrolls normally -->
+    <section class="step step--article">
+      <article class="article reveal">
+        <p>In what would become the first scandalously record-breaking Sotheby’s art auction in 1973, taxi magnate Robert Scull and his wife famously made a fortune on 50 artworks from their collection, which included Robert Rauschenberg’s painting <em>Thaw</em>. There, the artist watched as his piece, which he had initially sold for $900, hammered out for a whopping $85,000. As the story goes, Rauschenberg famously shoved Scull and shouted something along the lines of: “I’ve been working my ass off just for you to make that profit!” (The exact quote varies, but you get the drift.) Rauschenberg didn’t see a dime from that auction; unlike authors and composers, American artists get no cut of their future sales.</p>
+        <p>This is because U.S. copyright law protects “published” works, and a work of art is not “published,” simply made and sold—so once a work of art is out of an artist’s hands, the future profits, too, are gone. This system is unique to the art world; in other fields, artists are understood to have the right to a share of the proceeds of their works long after the works are first made. It makes perfect sense, for example, that the Isley Brothers would keep making royalties off “Shout,” even though it wasn’t a chart-topper when they released it in 1959 (it didn’t become iconic until it was featured in <em>Animal House</em> in 1978), or that Joan Didion would keep collecting money off <em>Slouching Towards Bethlehem</em>, which was published when she was 34, before her legend was secure. In the music world, a minor scandal arose when Chuck Berry was cheated out of part of his royalty rights for “Maybellene.” In the art world, everybody is Chuck Berry.</p>
+      </article>
+    </section>
+
+    <!-- 8. Closing — the top title fades away here -->
+    <section class="step step--closing" id="closing">
+      <div class="closing reveal">
+        <p>This is The Disparity between the art and the artist. My hope is that after this, you consider buying direct from your artist, and that better policies for artists could be incorporated. Like music, royalties deserve to be paid towards the original creator as well.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="script.js"></script>
+</body>
+</html>
